@@ -133,8 +133,7 @@ scripts under `ci/`, which run on a developer's machine too:
 
 | Part | Trigger | What it does |
 |---|---|---|
-| `test` check (`ci/test.sh`) | pull requests | Checks the formatting, builds, and runs the **Unit** and **Functional** tests one category after the other. A test with no `Category` trait fails it. `ArturRios.Data` also runs its **Integration** tests against a MySQL container. |
-| `coverage` check (`ci/coverage.sh`) | pull requests | Runs the tests with coverage collected and makes the HTML coverage report. |
+| `coverage` check (`ci/coverage.sh`) | pull requests | Runs `ci/test.sh` first, which checks the formatting and builds, and which a test with no `Category` trait fails. Then runs every test once, **Unit** and **Functional**, with coverage collected, and makes the HTML coverage report. `ArturRios.Data` also runs its **Integration** tests against a MySQL container. |
 | The docs site | a push to `main` | Builds the Hugo site together with the coverage report into an image, served at `docs.artur-rios.tech/<library>/` (the report at `/coverage-report/`). |
 | `publish.nuget` (`ci/pack.sh`) | the owner pushes an annotated tag on `main` | Packs the package at the tag's version and pushes it to nuget.org. The tag is the bare `<version>`, or `<PackageId>@<version>` for `ArturRios.Data`, whose packages each have a version of their own. Packing fails when the csproj's `<Version>` is not the tag's. |
 
@@ -144,15 +143,15 @@ Renovate, not Dependabot, opens the dependency-update pull requests.
 
 Documentation is therefore never stale relative to `main`, and a release is a tag.
 
-Splitting the run into separate checks rather than steps means the run shows which half failed before
-anything is opened, and it lets both be required independently.
+One check rather than two means the solution is built once and every test runs once: `ci/coverage.sh` runs
+the tests on the build `ci/test.sh` made.
 
 ## 12. Protected `main`
 
 Every repository's `main` is protected the same way:
 
 - a pull request is required — nothing is pushed to `main` directly;
-- the **test** and **coverage** checks and the branch policy must pass;
+- the **coverage** check and the branch policy must pass;
 - only `release/*` branches can be merged into it;
 - force pushes and branch deletion are refused.
 

@@ -110,8 +110,8 @@ These are the ideas that repeat across the family; the
    `Unit` or `Functional` — so the two kinds run and report separately. `ArturRios.Data` adds a third,
    `Integration`, for tests that need a server the suite cannot provision (MySQL).
 9. **Identical repository layout.** `src/`, `tests/`, `docs/`, `README.md`, `LICENSE`.
-10. **Identical CI.** A `yggdrasil.yml` with the same two checks, `test` (format, build, and the tests by
-    category) and `coverage` (the tests again, with the HTML coverage report), run by Jenkins on pull requests
+10. **Identical CI.** A `yggdrasil.yml` with the same check, `coverage` (format, build, and every test once,
+    with the HTML coverage report), run by Jenkins on pull requests
     (`ArturRios.Data` runs its MySQL integration tests with Docker); the docs site, with the coverage report, built
     and served at `docs.artur-rios.tech/<library>/`; and `publish.nuget`, which packs and pushes to nuget.org when
     the owner pushes an annotated tag on `main`. Renovate keeps the dependencies up to date.
@@ -139,7 +139,7 @@ compares the versions in the data file with nuget.org.
 
 ## Protected `main`
 
-Every repository's `main` requires a pull request and the checks — **test** and **coverage**, and the branch policy — to pass. Only
+Every repository's `main` requires a pull request and the checks — **coverage** and the branch policy — to pass. Only
 `release/*` branches can be merged into it, and a release branch's version must match the library's `<Version>` (the
 release-version gate; `ArturRios.Data` versions each package apart and has no such gate). Force pushes and branch
 deletion are refused.

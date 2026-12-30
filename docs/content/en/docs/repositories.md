@@ -9,7 +9,7 @@ description: >-
 All repositories are hosted at [git.techcraftsmen.net/artur-rios](https://git.techcraftsmen.net/artur-rios), and GitHub
 ([github.com/artur-rios](https://github.com/artur-rios)) is a read-only mirror of them. They are licensed under the Artur Rios Attribution License.
 The links below go to the mirror.
-Each has the same layout — `src/`, `tests/`, `docs/` — and the same pipeline: a `yggdrasil.yml` with the `test` and `coverage` checks, a docs site served at
+Each has the same layout — `src/`, `tests/`, `docs/` — and the same pipeline: a `yggdrasil.yml` with the `coverage` check, a docs site served at
 `docs.artur-rios.tech/<library>/`, and releases by an annotated tag on `main`.
 
 | Library | Repository | Documentation | Issues |
