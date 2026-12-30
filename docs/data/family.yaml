@@ -23,116 +23,116 @@
 #                       same repository, so there is no pinned version until
 #                       pack time
 
-lastReviewed: "2026-11-15"
+lastReviewed: "2026-12-30"
 
 packages:
   - id: ArturRios.Output
-    version: "3.3.2"
+    version: "3.3.3"
     library: output
     group: core
 
   - id: ArturRios.Util
-    version: "2.2.1"
+    version: "2.3.2"
     library: util
     group: core
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
         note: result envelopes
 
   - id: ArturRios.Extensions
-    version: "1.4.2"
+    version: "1.4.4"
     library: extensions
     group: core
     deps:
       - id: ArturRios.Util
-        version: "2.2.0"
+        version: "2.3.1"
 
   - id: ArturRios.Configuration
-    version: "2.0.1"
+    version: "2.0.3"
     library: configuration
     group: core
     deps:
       - id: ArturRios.Extensions
-        version: "1.4.1"
+        version: "1.4.4"
 
   - id: ArturRios.Logging
-    version: "2.0.2"
+    version: "2.0.4"
     library: logging
     group: core
     deps:
       - id: ArturRios.Extensions
-        version: "1.4.1"
+        version: "1.4.4"
       - id: ArturRios.Util
-        version: "2.2.0"
+        version: "2.3.1"
 
   - id: ArturRios.Jwt
-    version: "1.4.2"
+    version: "1.5.1"
     library: jwt
     group: app
 
   - id: ArturRios.Validation
-    version: "2.0.2"
+    version: "2.0.4"
     library: validation
     group: app
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Mediator
-    version: "2.0.2"
+    version: "2.0.4"
     library: mediator
     group: app
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Messaging
-    version: "1.5.1"
+    version: "1.5.3"
     library: messaging
     group: app
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Util.WebApi
-    version: "6.0.0"
+    version: "6.0.3"
     library: webapi-util
     group: app
     deps:
       - id: ArturRios.Configuration
-        version: "2.0.0"
+        version: "2.0.3"
       - id: ArturRios.Jwt
-        version: "1.4.1"
+        version: "1.5.1"
       - id: ArturRios.Util
-        version: "2.2.0"
+        version: "2.3.2"
 
   - id: ArturRios.Util.Test
-    version: "6.0.0"
+    version: "6.1.3"
     library: test-util
     group: app
     deps:
       - id: ArturRios.Configuration
-        version: "2.0.0"
+        version: "2.0.3"
       - id: ArturRios.Data.Relational.Core
-        version: "5.0.1"
+        version: "5.0.4"
       - id: ArturRios.Mediator
-        version: "2.0.1"
+        version: "2.0.4"
       - id: ArturRios.Util
-        version: "2.2.0"
+        version: "2.3.2"
       - id: ArturRios.Util.WebApi
-        version: "5.2.0"
+        version: "6.0.3"
 
   - id: ArturRios.Data.Relational.Core
-    version: "5.0.2"
+    version: "5.0.4"
     library: data
     group: data
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Data.PostgreSql
-    version: "4.0.1"
+    version: "4.0.4"
     library: data
     group: data
     deps:
@@ -140,7 +140,7 @@ packages:
         project: true
 
   - id: ArturRios.Data.MySql
-    version: "2.0.1"
+    version: "2.0.3"
     library: data
     group: data
     deps:
@@ -148,7 +148,7 @@ packages:
         project: true
 
   - id: ArturRios.Data.Sqlite
-    version: "4.0.1"
+    version: "4.0.3"
     library: data
     group: data
     deps:
@@ -156,7 +156,7 @@ packages:
         project: true
 
   - id: ArturRios.Data.Dapper
-    version: "5.0.1"
+    version: "5.0.4"
     library: data
     group: data
     deps:
@@ -164,31 +164,31 @@ packages:
         project: true
 
   - id: ArturRios.Data.MongoDb
-    version: "3.0.1"
+    version: "3.0.4"
     library: data
     group: data
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Data.DynamoDb
-    version: "2.0.3"
+    version: "2.0.6"
     library: data
     group: data
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Data.Export
-    version: "2.2.1"
+    version: "3.0.0"
     library: data
     group: data
     deps:
       - id: ArturRios.Output
-        version: "3.3.1"
+        version: "3.3.3"
 
   - id: ArturRios.Data.Export.Excel
-    version: "2.1.0"
+    version: "2.2.0"
     library: data
     group: data
     deps:

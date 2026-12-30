@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 # renovate: datasource=pypi depName=pyyaml
-PYYAML_VERSION=6.0.3
+PYYAML_VERSION=6.0.5
 
 # A virtual environment of its own: the image's Python is not written to, and the run needs no particular user or
 # home directory.
